@@ -18,6 +18,7 @@ module HotwireCombobox::Component::Markup::Fieldset
       data.merge \
         async_id: canonical_id,
         controller: view.token_list("hw-combobox", data[:controller]),
+        action: view.token_list("turbo:morph-element->hw-combobox#idempotentConnect:self", data[:action]),
         hw_combobox_expanded_value: open,
         hw_combobox_name_when_new_value: name_when_new,
         hw_combobox_original_name_value: original_field_name,

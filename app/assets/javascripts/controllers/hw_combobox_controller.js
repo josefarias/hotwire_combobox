@@ -61,6 +61,7 @@ export default class HwComboboxController extends Concerns(...concerns) {
   }
 
   idempotentConnect() {
+    this._connectActors()
     this._connectSelection()
     this._connectMultiselect()
     this._connectRequired()
