@@ -26,7 +26,6 @@ module HotwireCombobox::Component::Markup::Input
         click@window->hw-combobox#closeOnClickOutside
         focusin@window->hw-combobox#closeOnFocusOutside
         turbo:before-stream-render@document->hw-combobox#rerouteListboxStreamToDialog
-        turbo:morph-element->hw-combobox#idempotentConnect
       ].append(data.delete(:action)).compact.join(" ")
 
       data.merge action: action, hw_combobox_target: "combobox", async_id: canonical_id

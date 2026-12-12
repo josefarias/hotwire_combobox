@@ -112,4 +112,19 @@ class PreselectionTest < ApplicationSystemTestCase
       user.visited_states.map(&:name),
       user.visited_states.map(&:id)
   end
+
+  test "chips rendered client-side survive a morph" do
+    visit morph_path
+    favorite_states = "fieldset[data-hw-combobox-original-name-value='favorite_states']"
+    states = State.first(2)
+    within(favorite_states) { assert_selection_chips(*states.map(&:name)) }
+
+    page.execute_script "document.body.dataset.beforeRefresh = ''; Turbo.session.refresh(location.href)"
+    assert_no_selector "body[data-before-refresh]"
+
+    within favorite_states do
+      assert_selector "[data-hw-combobox-chip]", count: states.size
+      assert_selection_chips(*states.map(&:name))
+    end
+  end
 end

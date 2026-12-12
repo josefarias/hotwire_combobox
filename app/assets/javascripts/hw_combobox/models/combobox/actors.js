@@ -6,6 +6,10 @@ Combobox.Actors = Base => class extends Base {
     this._actingCombobox = this.comboboxTarget
   }
 
+  _connectActors() {
+    if (!this._actingListbox.isConnected || !this._actingCombobox.isConnected) this._initializeActors()
+  }
+
   _forAllComboboxes(callback) {
     this._allComboboxes.forEach(callback)
   }

@@ -11,3 +11,7 @@
   <%= f.combobox :visited_state_ids, State.all, multiselect_chip_src: state_chips_path %>
   <%= f.submit %>
 <% end %>
+
+<%= combobox_tag "favorite_states", State.all,
+      chip_template: "state_chips/simple_chip", chip_attributes: { display: :name },
+      value: State.first(2).map(&:id).join(",") %>
