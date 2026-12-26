@@ -863,6 +863,7 @@ Combobox.Multiselect = Base => class extends Base {
 
     if (!this._isSmallViewport) {
       this.open();
+      this._actingCombobox.focus();
     }
 
     this._announceToScreenReader(display, "removed");
