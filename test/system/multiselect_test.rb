@@ -251,6 +251,21 @@ class MultiselectTest < ApplicationSystemTestCase
     assert_combobox_display "#user_visited_state_ids", %w[ Illinois ]
   end
 
+  test "removing a chip while open keeps focus in the combobox" do
+    visit multiselect_prefilled_form_path
+
+    open_combobox "#user_visited_state_ids"
+    type_in_combobox "#user_visited_state_ids", %i[shift tab], %i[shift tab], :backspace
+    assert_no_selector "[data-hw-combobox-chip]", text: "Florida"
+    assert_open_combobox
+    assert_selector "#user_visited_state_ids:focus"
+
+    remove_chip "Illinois"
+    assert_no_selector "[data-hw-combobox-chip]"
+    assert_open_combobox
+    assert_selector "#user_visited_state_ids:focus"
+  end
+
   test "multiselect with new options" do
     visit multiselect_new_values_path
 
